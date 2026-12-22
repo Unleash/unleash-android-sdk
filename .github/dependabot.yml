@@ -1,0 +1,48 @@
+version: 2
+updates:
+  - package-ecosystem: gradle
+    directory: "/"
+    schedule:
+      interval: daily
+    cooldown:
+      default-days: 7
+    labels:
+      - dependencies
+    # Keep minor updates separate from patch updates eligible for auto-merge.
+    # Major updates stay in individual PRs for review.
+    groups:
+      patch:
+        patterns:
+          - "*"
+        update-types:
+          - patch
+      minor:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+
+  - package-ecosystem: gradle-wrapper
+    directory: "/"
+    schedule:
+      interval: daily
+    cooldown:
+      default-days: 7
+    labels:
+      - dependencies
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: daily
+    cooldown:
+      default-days: 7
+    labels:
+      - dependencies
+    groups:
+      actions:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
